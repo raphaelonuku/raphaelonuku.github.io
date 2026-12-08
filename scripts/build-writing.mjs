@@ -294,8 +294,8 @@ async function updateHomepage(articles) {
   let homepage = await readFile(homepagePath, "utf8");
   const start = "<!-- WRITING_FEATURE_START -->";
   const end = "<!-- WRITING_FEATURE_END -->";
-  const rows = articles.slice(0, 3).map(article => `<a class="fieldnotes-essay" href="writing/${article.slug}/"><div><span>${escapeHtml(article.category)}</span><h3>${escapeHtml(article.title)}</h3></div><b aria-hidden="true">↗</b></a>`).join("");
-  const block = `${start}<section class="section fieldnotes-home-columns"><div><p class="fieldnotes-label">SELECTED SCHOLARSHIP</p><h2>Publications</h2><a class="fieldnotes-publication" href="https://doi.org/10.1002/advs.202506336"><span>2025</span><div><h3>Contribution of prostaglandin E2-induced neuronal excitation to drug resistance in glioblastoma countered by a novel blood-brain barrier crossing celecoxib derivative</h3><p>Advanced Science</p></div><b aria-hidden="true">↗</b></a><a class="fieldnotes-link" href="publications/">All publications ↗</a></div><div><p class="fieldnotes-label">THE NOTEBOOK</p><h2>Writing</h2>${rows}<a class="fieldnotes-link" href="writing/">All writing ↗</a></div></section>${end}`;
+  const rows = articles.slice(0, 3).map(article => `<a class="item" href="writing/${article.slug}/"><div><span>${escapeHtml(article.category)}</span><h3>${escapeHtml(article.title)}</h3><span>Read more</span></div></a>`).join("");
+  const block = `${start}<p class="kicker">THE NOTEBOOK</p><h2 style="font:40px Georgia;margin:8px 0 25px">Writing</h2>${rows}<a class="plain" href="writing/">All writing</a>${end}`;
   const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
   if (!pattern.test(homepage)) throw new Error("Homepage writing markers are missing");
   await writeFile(homepagePath, homepage.replace(pattern, block));

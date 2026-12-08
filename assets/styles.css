@@ -992,3 +992,22 @@ body{background:linear-gradient(180deg,#faf9f9,#f3e7e9 48%,#f2f8f7);color:var(--
 @keyframes botanical-drift{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
 @media(max-width:700px){.publication-explorer::before,.writing-archive::before,.media-recognition::before,.footer-call::before{width:110px;height:120px;opacity:.1}}
 @media(prefers-reduced-motion:reduce){.publication-explorer::before,.writing-archive::before,.media-recognition::before,.footer-call::before{animation:none}}
+
+/* Page-specific botanical chemistry illustrations with room for headings. */
+body:has(.publication-explorer) .page-hero::after,body:has(.writing-archive) .page-hero::after,body:has(.media-featured) .page-hero::after,body:has(.fieldnotes-about) .page-hero::after,body:has(.impact-grid) .page-hero::after,body:has(.contact-email) .page-hero::after,body:has(#orbitides) .page-hero::after{content:"";display:block;position:absolute;inset:50% max(2.25rem,calc((100vw - var(--max))/2)) auto auto;z-index:0;width:min(28vw,350px);height:210px;background-position:center;background-size:contain;background-repeat:no-repeat;opacity:.92;pointer-events:none;animation:page-garden-sway 6s ease-in-out infinite alternate}
+body:has(.publication-explorer) .page-hero::after{background-image:url("images/garden-publications.webp")}
+body:has(.writing-archive) .page-hero::after{background-image:url("images/garden-writing.webp");animation-delay:-2s}
+body:has(.media-featured) .page-hero::after{background-image:url("images/garden-media.webp");animation-delay:-4s}
+body:has(.fieldnotes-about) .page-hero::after{background-image:url("images/garden-about.webp");animation-delay:-1s}
+body:has(.impact-grid) .page-hero::after{background-image:url("images/garden-impact.webp");animation-delay:-3s}
+body:has(.contact-email) .page-hero::after{background-image:url("images/garden-contact.webp");animation-delay:-5s}
+body:has(#orbitides) .page-hero::after{background-image:url("images/peptide-synthesizers-art.webp");width:min(34vw,435px);height:230px;opacity:1}
+@media(min-width:1101px){body:has(.publication-explorer) .page-hero,body:has(.writing-archive) .page-hero,body:has(.media-featured) .page-hero,body:has(.fieldnotes-about) .page-hero,body:has(.impact-grid) .page-hero,body:has(.contact-email) .page-hero,body:has(#orbitides) .page-hero{min-height:240px;padding-right:max(400px,calc((100vw - var(--max))/2 + 390px))}}
+@keyframes page-garden-sway{from{transform:translate3d(-5px,calc(-50% + 6px),0) rotate(-4deg)}to{transform:translate3d(10px,calc(-50% - 8px),0) rotate(4deg)}}
+@media(max-width:1100px){body:has(.publication-explorer) .page-hero::after,body:has(.writing-archive) .page-hero::after,body:has(.media-featured) .page-hero::after,body:has(.fieldnotes-about) .page-hero::after,body:has(.impact-grid) .page-hero::after,body:has(.contact-email) .page-hero::after,body:has(#orbitides) .page-hero::after{position:relative;grid-column:1;grid-row:2;inset:auto;justify-self:end;width:min(62vw,320px);height:140px;animation-name:page-garden-mobile}body:has(#orbitides) .page-hero::after{width:min(70vw,380px);height:175px}}
+@keyframes page-garden-mobile{from{transform:translate3d(-5px,4px,0) rotate(-4deg)}to{transform:translate3d(10px,-8px,0) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.page-hero::after{animation:none!important;transform:translateY(-50%)}}
+@media(max-width:1100px) and (prefers-reduced-motion:reduce){.page-hero::after{transform:none}}
+@media(max-width:1100px){body:has(.publication-explorer) .page-hero,body:has(.writing-archive) .page-hero,body:has(.media-featured) .page-hero,body:has(.fieldnotes-about) .page-hero,body:has(.impact-grid) .page-hero,body:has(.contact-email) .page-hero,body:has(#orbitides) .page-hero{grid-template-columns:1fr!important}}
+/* Keep decorative artwork away from publication and article text. */
+.publication-explorer::before,.writing-archive::before,.media-recognition::before{display:none}

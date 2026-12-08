@@ -982,3 +982,13 @@ body{background:linear-gradient(180deg,#faf9f9,#f3e7e9 48%,#f2f8f7);color:var(--
 }
 @keyframes watercolor-drift{from{transform:translate3d(0,0,0) rotate(-2deg)}to{transform:translate3d(8px,-6px,0) rotate(2deg)}}
 @media(prefers-reduced-motion:reduce){.page-hero::after{animation:none!important}}
+
+/* Botanical molecular watercolor, kept behind the page content. */
+.publication-explorer,.writing-archive,.media-recognition,.footer-call{position:relative;isolation:isolate}
+.publication-explorer::before,.writing-archive::before,.media-recognition::before,.footer-call::before{content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(150px,18vw,240px);height:190px;right:0;top:7%;background:url("images/molecular-garden-sprig.webp") center/contain no-repeat;opacity:.18;animation:botanical-drift 22s ease-in-out infinite alternate}
+.writing-archive::before{left:0;right:auto;top:45%;animation-direction:alternate-reverse}
+.media-recognition::before{top:5%;opacity:.14}
+.footer-call::before{top:auto;bottom:0;right:12%;opacity:.13}
+@keyframes botanical-drift{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-8px) rotate(3deg)}}
+@media(max-width:700px){.publication-explorer::before,.writing-archive::before,.media-recognition::before,.footer-call::before{width:110px;height:120px;opacity:.1}}
+@media(prefers-reduced-motion:reduce){.publication-explorer::before,.writing-archive::before,.media-recognition::before,.footer-call::before{animation:none}}

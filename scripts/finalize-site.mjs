@@ -2,6 +2,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const origin = 'https://raphaelonuku.com';
+const copyrightYear = new Date().getUTCFullYear();
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const unescape = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#039;', "'");
 async function visit(directory) {
@@ -11,6 +12,7 @@ async function visit(directory) {
     if (entry.isDirectory()) { await visit(path); continue; }
     if (!entry.name.endsWith('.html') || entry.name === '404.html') continue;
     let html = await readFile(path, 'utf8');
+    html = html.replace('<span data-year></span>', `<span data-year>${copyrightYear}</span>`);
     html = html.replace(/styles\.css(?:\?v=[^"']*)?/g, 'styles.css?v=pastel20261208brands');
     const title = unescape(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || 'Raphael Onuku');
     const description = unescape(html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || 'Peptides for anti-infective drug discovery.');

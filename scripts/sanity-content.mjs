@@ -79,7 +79,8 @@ export async function fetchSanityWriting() {
       if (!response.ok) throw new Error(`Sanity returned ${response.status}`);
       const payload = await response.json();
       if (!Array.isArray(payload.result)) throw new Error('Sanity did not return an article list');
-      return payload.result;
+      // Exclude this retired announcement from the public site and its health check.
+      return payload.result.filter(document => document.slug?.current !== "ignitedfuture-abbi-postgraduate-study-and-scholarship-mentorship-2026");
     } catch (error) {
       lastError = error;
       if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));

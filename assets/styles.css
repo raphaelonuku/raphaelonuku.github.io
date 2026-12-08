@@ -954,3 +954,19 @@ body{background:linear-gradient(180deg,#faf9f9,#f3e7e9 48%,#f2f8f7);color:var(--
 .media-lead{min-height:440px;margin-top:1.25rem}.media-lead>div{padding:clamp(1.5rem,3vw,3rem)}.media-story{min-height:260px}.media-story>div{padding:clamp(1.5rem,3vw,3rem)}
 .footer{padding-top:3rem}.footer-call{padding-bottom:2rem}
 @media(max-width:800px){.page-hero:not(.article-hero){padding:2.5rem 1rem 2rem}.media-lead figure{min-height:320px}.section{padding-top:2.5rem;padding-bottom:2.5rem}.article-shell{padding-top:2rem;padding-bottom:2rem}}
+
+/* Compact headings and an understated monochrome editorial portrait. */
+.page-hero:not(.article-hero) .eyebrow{display:none}
+.page-hero:not(.article-hero){padding-top:2rem;padding-bottom:2rem}
+.page-hero:not(.article-hero) .intro{margin-top:1rem}
+.media-lead figure{position:relative}.media-lead img{filter:grayscale(1) contrast(1.1)}
+.media-lead figure::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:multiply}
+@media(max-width:800px){.page-hero:not(.article-hero){padding-top:1.75rem;padding-bottom:1.75rem}}
+/* Decorative research notes, kept in page margins away from text. */
+@media(min-width:1100px){
+  body:has(#orbitides) .page-hero::after,body:has(.publication-explorer) .page-hero::after,body.writing-index .page-hero::after,body:has(.media-featured) .page-hero::after{content:"";display:block;position:absolute;z-index:0;inset:auto max(3rem,calc((100vw - var(--max))/2)) 1rem auto;width:210px;height:145px;background-repeat:no-repeat;background-size:contain;background-position:center;opacity:.6;pointer-events:none}
+  body:has(#orbitides) .page-hero::after{background-image:url("images/peptide-synthesizers-art.webp");width:285px;height:150px;opacity:.72}
+  body:has(.publication-explorer) .page-hero::after{background-image:url("images/analysis-doodle.svg")}
+  body.writing-index .page-hero::after{background-image:url("images/notebook-doodle.svg")}
+  body:has(.media-featured) .page-hero::after{background-image:url("images/vials-doodle.svg")}
+}

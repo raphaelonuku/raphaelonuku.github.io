@@ -15,6 +15,12 @@ async function visit(directory) {
     const title = unescape(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || 'Raphael Onuku');
     const description = unescape(html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || 'Peptides for anti-infective drug discovery.');
     const page = relative('dist', path).replaceAll('\\', '/').replace(/index\.html$/, '');
+    html = html.replace(/<a class="brand" href="([^"]+)"[^>]*>[\s\S]*?<\/a>/, (_match, href) =>
+      `<a class="brand site-wordmark" href="${href}" aria-label="Raphael Onuku home"><span class="wordmark-initial" aria-hidden="true">R</span><span class="wordmark-rest" aria-hidden="true"><span>aphael </span></span><span class="wordmark-initial surname" aria-hidden="true">O</span><span class="wordmark-rest surname" aria-hidden="true"><span>nuku</span></span></a>`);
+    if (html.includes('class="brand site-wordmark"')) {
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/wordmark.css">\n</head>')
+        .replace('</body>', '<script defer src="/assets/wordmark.js"></script></body>');
+    }
     const canonical = `${origin}/${page}`;
     const image = unescape(html.match(/<meta property="og:image" content="([^"]*)"/i)?.[1] || `${origin}/assets/social-preview-ro-20260910.png`);
     const type = page.startsWith('writing/') && page !== 'writing/' ? 'article' : 'website';

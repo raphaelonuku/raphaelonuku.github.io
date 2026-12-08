@@ -39,9 +39,7 @@ async function visit(directory) {
       '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180">'
     ];
     if (image.includes('social-preview-ro-')) tags.push('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
-    html = html.replace('</head>', `<link rel="stylesheet" href="/assets/watercolor-marginalia.css?v=20261208">\n${tags.join('\n')}\n</head>`);
-    html = html.replace('</body>', '<script src="/assets/watercolor-marginalia.js?v=20261208" defer></script></body>');
-    await writeFile(path, html);
+    await writeFile(path, html.replace('</head>', `${tags.join('\n')}\n</head>`));
   }
 }
 await visit('dist');

@@ -1,0 +1,36 @@
+/* The blue and mauve of the homepage headline carry into the masthead. */
+body { overflow-x: clip; }
+.site-header:has(.site-wordmark), .nav:has(.site-wordmark) {
+  position: sticky;
+  top: 0;
+  background: #faf8f8f7;
+}
+.nav:has(.site-wordmark) { z-index: 10; }
+main[id], main [id] { scroll-margin-top: 5.5rem; }
+.brand.site-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  align-self: center;
+  flex-shrink: 0;
+  align-content: center;
+  flex-wrap: wrap;
+  min-height: 44px;
+  gap: 0;
+  padding-inline-end: .12em;
+  font: 600 clamp(1.4rem, 3.4vw, 1.85rem)/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+  color: #416d82;
+}
+.brand.site-wordmark .surname { color: #84637e; }
+.wordmark-initial { display: block; }
+.wordmark-rest {
+  display: grid;
+  grid-template-columns: 1fr;
+  transition: grid-template-columns .34s cubic-bezier(.2,.75,.25,1), opacity .22s;
+}
+.wordmark-rest > span { min-width: 0; overflow: hidden; white-space: pre; }
+.brand-compact .site-wordmark:not(:focus-visible) .wordmark-rest {
+  grid-template-columns: 0fr;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) { .wordmark-rest { transition: none; } }

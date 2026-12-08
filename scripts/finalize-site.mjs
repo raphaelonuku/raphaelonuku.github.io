@@ -2,6 +2,8 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const origin = 'https://raphaelonuku.com';
+const defaultShareImage = `${origin}/assets/social-preview-raphael-onuku.jpg`;
+const defaultShareAlt = 'Raphael Onuku, medicinal chemistry and antimalarial discovery, with a portrait and botanical molecular artwork.';
 const copyrightYear = new Date().getUTCFullYear();
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const unescape = value => value.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#039;', "'");
@@ -24,7 +26,11 @@ async function visit(directory) {
         .replace('</body>', '<script defer src="/assets/wordmark.js?v=2"></script></body>');
     }
     const canonical = `${origin}/${page}`;
-    const image = unescape(html.match(/<meta property="og:image" content="([^"]*)"/i)?.[1] || `${origin}/assets/social-preview-ro-20260910.png`);
+    const pageImage = html.match(/<meta property="og:image" content="([^"]*)"/i)?.[1];
+    const image = pageImage ? unescape(pageImage) : defaultShareImage;
+    const isDefaultShareImage = image === defaultShareImage;
+    const pageImageAlt = html.match(/<meta property="og:image:alt" content="([^"]*)"/i)?.[1];
+    const imageAlt = isDefaultShareImage ? defaultShareAlt : unescape(pageImageAlt || escape(title));
     const type = page.startsWith('writing/') && page !== 'writing/' ? 'article' : 'website';
     html = html.replace(/<meta\b[^>]*(?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>\s*/gi, '')
       .replace(/<link\b[^>]*rel="(?:canonical|icon|apple-touch-icon)"[^>]*>\s*/gi, '');
@@ -36,18 +42,19 @@ async function visit(directory) {
       `<meta property="og:description" content="${escape(description)}">`,
       `<meta property="og:url" content="${canonical}">`,
       `<meta property="og:image" content="${escape(image)}">`,
-      `<meta property="og:image:alt" content="${image.includes('social-preview-ro-') ? 'RO scientific logo' : escape(title)}">`,
+      `<meta property="og:image:alt" content="${escape(imageAlt)}">`,
       '<meta name="twitter:card" content="summary_large_image">',
       `<meta name="twitter:title" content="${escape(title)}">`,
       `<meta name="twitter:description" content="${escape(description)}">`,
       `<meta name="twitter:image" content="${escape(image)}">`,
+      `<meta name="twitter:image:alt" content="${escape(imageAlt)}">`,
       '<link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48">',
       '<link rel="icon" href="/assets/favicon.svg?v=4" type="image/svg+xml">',
       '<link rel="icon" href="/assets/favicon-32.png?v=4" type="image/png" sizes="32x32">',
       '<link rel="icon" href="/assets/favicon-96.png?v=4" type="image/png" sizes="96x96">',
       '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4" sizes="180x180">'
     ];
-    if (image.includes('social-preview-ro-')) tags.push('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
+    if (isDefaultShareImage) tags.push('<meta property="og:image:type" content="image/jpeg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
     await writeFile(path, html.replace('</head>', `${tags.join('\n')}\n</head>`));
   }
 }

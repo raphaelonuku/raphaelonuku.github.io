@@ -300,8 +300,8 @@ async function updateHomepage(articles) {
   if (!pattern.test(homepage)) throw new Error("Homepage writing markers are missing");
   homepage = homepage.replace(pattern, block);
   const publicationPage = await readFile(join(ROOT, "publications", "index.html"), "utf8");
-  const entries = [...publicationPage.matchAll(/<a class="pub"[^>]*href="([^"]+)"><span class="year">([^<]+)<\/span><div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)].slice(0, 5);
-  if (entries.length < 4) throw new Error("Could not read the latest publications");
+  const entries = [...publicationPage.matchAll(/<a class="pub"[^>]*href="([^"]+)"><span class="year">([^<]+)<\/span><div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)].slice(0, 3);
+  if (entries.length < 3) throw new Error("Could not read the latest publications");
   const publicationRows = entries.map(([, href, year, title, authors]) => {
     const journal = authors.match(/<i>([\s\S]*?)<\/i>/)?.[1] || "Publication";
     return `<a class="item" href="${href}"><div><span>${year} · ${journal}</span><h3>${title}</h3><span>Read the publication</span></div></a>`;

@@ -11,7 +11,7 @@ async function visit(directory) {
     if (entry.isDirectory()) { await visit(path); continue; }
     if (!entry.name.endsWith('.html') || entry.name === '404.html') continue;
     let html = await readFile(path, 'utf8');
-    html = html.replace(/styles\.css(?:\?v=[^"']*)?/g, 'styles.css?v=pastel20261208science');
+    html = html.replace(/styles\.css(?:\?v=[^"']*)?/g, 'styles.css?v=pastel20261208watercolor');
     const title = unescape(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || 'Raphael Onuku');
     const description = unescape(html.match(/<meta name="description" content="([^"]*)"/i)?.[1] || 'Peptides for anti-infective drug discovery.');
     const page = relative('dist', path).replaceAll('\\', '/').replace(/index\.html$/, '');
@@ -39,7 +39,9 @@ async function visit(directory) {
       '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180">'
     ];
     if (image.includes('social-preview-ro-')) tags.push('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
-    await writeFile(path, html.replace('</head>', `${tags.join('\n')}\n</head>`));
+    html = html.replace('</head>', `<link rel="stylesheet" href="/assets/watercolor-marginalia.css?v=20261208">\n${tags.join('\n')}\n</head>`);
+    html = html.replace('</body>', '<script src="/assets/watercolor-marginalia.js?v=20261208" defer></script></body>');
+    await writeFile(path, html);
   }
 }
 await visit('dist');

@@ -298,7 +298,18 @@ async function updateHomepage(articles) {
   const block = `${start}<h2 style="font:40px Georgia;margin:8px 0 25px">Writing</h2>${rows}<a class="plain" href="writing/">All writing</a>${end}`;
   const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
   if (!pattern.test(homepage)) throw new Error("Homepage writing markers are missing");
-  await writeFile(homepagePath, homepage.replace(pattern, block));
+  homepage = homepage.replace(pattern, block);
+  const publicationPage = await readFile(join(ROOT, "publications", "index.html"), "utf8");
+  const entries = [...publicationPage.matchAll(/<a class="pub"[^>]*href="([^"]+)"><span class="year">([^<]+)<\/span><div><h3>([\s\S]*?)<\/h3><p>([\s\S]*?)<\/p>/g)].slice(0, 5);
+  if (entries.length < 4) throw new Error("Could not read the latest publications");
+  const publicationRows = entries.map(([, href, year, title, authors]) => {
+    const journal = authors.match(/<i>([\s\S]*?)<\/i>/)?.[1] || "Publication";
+    return `<a class="item" href="${href}"><div><span>${year} · ${journal}</span><h3>${title}</h3><span>Read the publication</span></div></a>`;
+  }).join("");
+  const publicationPattern = /<!-- SELECTED_PUBLICATIONS_START -->[\s\S]*?<!-- SELECTED_PUBLICATIONS_END -->/;
+  if (!publicationPattern.test(homepage)) throw new Error("Homepage publication markers are missing");
+  homepage = homepage.replace(publicationPattern, `<!-- SELECTED_PUBLICATIONS_START -->${publicationRows}<!-- SELECTED_PUBLICATIONS_END -->`);
+  await writeFile(homepagePath, homepage);
 }
 
 async function writeSearchFiles(articles) {

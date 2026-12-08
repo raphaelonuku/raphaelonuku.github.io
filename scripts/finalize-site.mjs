@@ -18,8 +18,8 @@ async function visit(directory) {
     html = html.replace(/<a class="brand" href="([^"]+)"[^>]*>[\s\S]*?<\/a>/, (_match, href) =>
       `<a class="brand site-wordmark" href="${href}" aria-label="Raphael Onuku home"><span class="wordmark-initial" aria-hidden="true">R</span><span class="wordmark-rest" aria-hidden="true"><span>aphael </span></span><span class="wordmark-initial surname" aria-hidden="true">O</span><span class="wordmark-rest surname" aria-hidden="true"><span>nuku</span></span></a>`);
     if (html.includes('class="brand site-wordmark"')) {
-      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/wordmark.css">\n</head>')
-        .replace('</body>', '<script defer src="/assets/wordmark.js"></script></body>');
+      html = html.replace('</head>', '<link rel="stylesheet" href="/assets/wordmark.css?v=2">\n</head>')
+        .replace('</body>', '<script defer src="/assets/wordmark.js?v=2"></script></body>');
     }
     const canonical = `${origin}/${page}`;
     const image = unescape(html.match(/<meta property="og:image" content="([^"]*)"/i)?.[1] || `${origin}/assets/social-preview-ro-20260910.png`);
@@ -39,10 +39,11 @@ async function visit(directory) {
       `<meta name="twitter:title" content="${escape(title)}">`,
       `<meta name="twitter:description" content="${escape(description)}">`,
       `<meta name="twitter:image" content="${escape(image)}">`,
-      '<link rel="icon" href="/favicon.ico" sizes="any">',
-      '<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">',
-      '<link rel="icon" href="/assets/favicon-32.png?v=3" type="image/png" sizes="32x32">',
-      '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3" sizes="180x180">'
+      '<link rel="icon" href="/favicon.ico?v=4" sizes="16x16 32x32 48x48">',
+      '<link rel="icon" href="/assets/favicon.svg?v=4" type="image/svg+xml">',
+      '<link rel="icon" href="/assets/favicon-32.png?v=4" type="image/png" sizes="32x32">',
+      '<link rel="icon" href="/assets/favicon-96.png?v=4" type="image/png" sizes="96x96">',
+      '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=4" sizes="180x180">'
     ];
     if (image.includes('social-preview-ro-')) tags.push('<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">');
     await writeFile(path, html.replace('</head>', `${tags.join('\n')}\n</head>`));

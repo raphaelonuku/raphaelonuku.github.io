@@ -1027,3 +1027,12 @@ body{font-family:var(--body);font-size:16px;line-height:1.6}
 .article-cover{margin-top:1.5rem}
 
 .recognition-list a:hover strong,.recognition-list a:focus-visible strong,.home-media-links a:hover strong,.home-media-links a:focus-visible strong{text-decoration:underline;text-underline-offset:.16em}
+
+/* Present both original marks as a pair of printed garden labels. */
+.initiative-logos{gap:.875rem;margin:0 0 1.4rem}
+a.initiative-logo{min-height:156px;padding:1.25rem 1rem;border-color:#d4d9d2;border-radius:12px;background:radial-gradient(ellipse at top left,#e3eeea,transparent 75%),#fbf8f5;box-shadow:inset 0 0 0 4px #ffffff67}
+a.initiative-logo:last-child{background:radial-gradient(ellipse at top right,#f0e3ea,transparent 75%),#fbf8f5;border-color:#ded3dc}
+.initiative-logo img,.initiative-logo:last-child img{width:min(100%,232px);height:112px;object-fit:contain;filter:saturate(.72);mix-blend-mode:multiply;transition:filter 180ms ease}
+.initiative-logo:hover img,.initiative-logo:focus-visible img{filter:saturate(1)}
+a.initiative-logo:hover,a.initiative-logo:focus-visible{transform:none;box-shadow:inset 0 0 0 4px #ffffff67}
+@media(max-width:700px){a.initiative-logo{min-height:126px}.initiative-logo img,.initiative-logo:last-child img{height:90px}}
